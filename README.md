@@ -51,7 +51,6 @@ base/
   dataloader.py       Dataset wrappers 
   evaluation.py       Post-training linear-probe evaluation utilities
   utils.py            Logging, plotting, and loss-function helpers
-eval/                 Ad-hoc analysis/visualization scripts 
 ```
 
 ## Installation
