@@ -30,9 +30,6 @@ def calculate_accuracy(args, eval_latent=True, softLang=True, hardLang=True,
 
         # loop over all checkpoints
         for i in range(0, 201, 10): #for i in range(1, 11):
-            #trained_model_path = f'../experiments/MNIST-2026-02-17-MLP/_MNIST_{i}.pth'
-            #trained_model_path = f'../experiments/FashionMNIST-2026-02-27-tfmdec/_FashMNIST_{i}.pth'
-            #trained_model_path = f'../experiments/KMNIST-2026-02-05/_KMNIST_{i}.pth'
             trained_model_path = f'../experiments/CIFAR-2026-05-20/_CIFAR_{i}.pth'
             print(f"\n=== Evaluating {trained_model_path} ===")
 
@@ -94,5 +91,3 @@ if __name__ == "__main__":
     print(f"Using device: {device}")
     eval_dataloader_train, eval_dataloader_test = get_dataloader_eval(args)
     calculate_accuracy(args, eval_latent=False, softLang=False, hardLang=True)
-
-#------------------------
