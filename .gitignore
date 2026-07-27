@@ -1,0 +1,19 @@
+# Papers (not distributed with this repository -- see README for DOI links)
+papers/
+
+# Project website (work in progress, not ready to publish yet)
+docs/
+
+# Python
+__pycache__/
+*.pyc
+
+# Training artifacts
+experiments/
+*.pth
+
+# Editors / environments
+.idea/
+.vscode/
+venv/
+*.egg-info/
