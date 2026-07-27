@@ -19,8 +19,6 @@ which builds on the original MHNG framework:
 > deep generative models," *Advanced Robotics*, 37:19, 1266-1282, 2023.
 > DOI: [10.1080/01691864.2023.2260856](https://doi.org/10.1080/01691864.2023.2260856)
 
-Paper PDFs aren't included in this repository; use the DOI links above.
-
 ## How it works
 
 Two agents each have their own perception encoder/decoder and their own language coder.
@@ -50,12 +48,10 @@ config.py             Per-dataset hyperparameters + dataloader construction
 base/
   base_model.py       Perception encoders/decoders (backbones selectable by name)
   cifar_resnet.py     ResNet variant adapted for small (e.g. CIFAR) images
-  dataloader.py       Dataset wrappers (MNIST/FashionMNIST/KMNIST, CIFAR-10/100,
-                      ImageNet-100, COCO)
+  dataloader.py       Dataset wrappers
   evaluation.py       Post-training linear-probe evaluation utilities
   utils.py            Logging, plotting, and loss-function helpers
-eval/                 Ad-hoc analysis/visualization scripts (drafts, not part of the
-                      main pipeline)
+eval/                 Ad-hoc analysis/visualization scripts 
 ```
 
 ## Installation
@@ -75,8 +71,7 @@ Before running, update the dataset root path in `config.py`:
 path = '/home/nlhoang/MachineLearning/data/'  # change this to your own dataset root
 ```
 
-Torchvision-provided datasets (MNIST, FashionMNIST, KMNIST, CIFAR-10/100) are downloaded
-automatically the first time they're used. ImageNet-100 is loaded via the HuggingFace
+Torchvision-provided datasets are downloaded automatically the first time they're used. ImageNet-100 is loaded via the HuggingFace
 `datasets` library (`clane9/imagenet-100`). COCO requires a local `COCO/` folder (with
 `train2017/`, `val2017/`, and `annotations/`) under the dataset root -- see
 `base/dataloader.py`'s `GenericCOCODataset` docstring.
@@ -88,7 +83,7 @@ python main.py --dataset CIFAR
 ```
 
 This will:
-1. build two agents (encoder + decoder + Transformer-decoder langCoder each),
+1. build two agents (Perception + langCoder each),
 2. train them with the MHNG naming game for the dataset's configured number of epochs
    (see `config.py`'s `configurations()`),
 3. run a post-training linear-probe evaluation of how well each agent's emergent messages
